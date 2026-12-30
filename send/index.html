@@ -21,10 +21,10 @@
 <body>
 <h1>Send our Save the Date</h1>
 <div class="grid">
-  <img src="1-SAVE.jpg" width="1029" height="1029" alt="Save">
-  <img src="2-THE.jpg" width="1029" height="1029" alt="The">
-  <img src="3-DATE.jpg" width="1029" height="1029" alt="Date">
-  <img src="4-22-05-27.jpg" width="1029" height="1029" alt="22.05.27">
+  <img src="1-SAVE.jpg?v=2" width="1200" height="1200" alt="Save">
+  <img src="2-THE.jpg?v=2" width="1200" height="1200" alt="The">
+  <img src="3-DATE.jpg?v=2" width="1200" height="1200" alt="Date">
+  <img src="4-22-05-27.jpg?v=2" width="1200" height="1200" alt="22.05.27">
 </div>
 <p id="caption">Four photos, two happy hearts, and one date we can't wait to share with you.
 
@@ -37,12 +37,12 @@ https://charlesmanaloto.github.io/save-the-date/</p>
 <button id="copy">1. Copy the caption</button>
 <button id="four">2. Share the four photos</button>
 <button id="one" class="alt">Or share it as one photo</button>
-<p id="note">Choose Messenger, paste the caption, then pick your guests.</p>
+<p id="note">Choose Messenger, paste the caption, then pick your guests. The caption also works on its own: its link shows all four panels.</p>
 <script>
   const $ = id => document.getElementById(id), note = t => { $('note').innerHTML = t; };
   const load = list => Promise.all(list.map(async ([url, name]) => new File([await (await fetch(url)).blob()], name, { type: 'image/jpeg' })));
   const sets = {
-    four: ['1-SAVE.jpg', '2-THE.jpg', '3-DATE.jpg', '4-22-05-27.jpg'].map(n => [n, n]),
+    four: ['1-SAVE.jpg', '2-THE.jpg', '3-DATE.jpg', '4-22-05-27.jpg'].map(n => [n + '?v=2', n]),
     one: [['../save-the-date.jpg', 'Save-the-Date.jpg']]
   };
   // Photos load up front: iPhones only open the share sheet straight after a tap.
